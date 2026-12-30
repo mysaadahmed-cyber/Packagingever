@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+:root {
+  --surface-canvas: #fafaf8;
+  --surface-card: #ffffff;
+  --surface-kraft: #f5efe6;
+  --surface-forest: #0f2922;
+  --surface-forest-hover: #173b31;
+  --accent-kraft: #b86b26;
+  --accent-kraft-hover: #9a571c;
+  --ink-primary: #181a18;
+  --ink-secondary: #525753;
+  --border-subtle: #e6e3dc;
+}
+
+@theme inline {
+  --color-canvas: var(--surface-canvas);
+  --color-forest: var(--surface-forest);
+  --color-kraft: var(--accent-kraft);
+  --color-kraft-soft: var(--surface-kraft);
+  --color-ink: var(--ink-primary);
+  --color-muted: var(--ink-secondary);
+  --color-stone-border: var(--border-subtle);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Accessible visually-hidden utility (keeps content in accessibility tree) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Modern form ergonomics: prevent iOS zoom, ensure crisp focus, defer error styling via :user-invalid */
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+select,
+textarea {
+  font-size: max(1rem, 0.9375rem);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #b86b26;
+  outline-offset: 2px;
+}
+
+:is(input, select, textarea):user-invalid {
+  border-color: #c53030;
+  background-color: #fff5f5;
+}
+
+/* Clean disclosure styling */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
